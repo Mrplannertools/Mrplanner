@@ -1,0 +1,54 @@
+:root{--bg:#f4f6f9;--card:#fff;--ink:#1b2430;--mut:#5d6878;--pri:#1f5fbf;--ok:#17803d;--bad:#c0392b;--warn:#b7791f;--line:#d9dfe8}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#app{max-width:760px;margin:0 auto;padding:14px}
+h1{font-size:23px;margin:6px 0 2px}h2{font-size:18px;margin:6px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+.mut{color:var(--mut);font-size:14px}
+button{font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:10px 14px;cursor:pointer;min-height:44px}
+button.p{background:var(--pri);color:#fff;border-color:var(--pri)}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border-radius:10px;min-height:48px}
+.opt.sel{border-color:var(--pri);background:#eaf1fc}
+.opt.ok{border-color:var(--ok);background:#e7f6ec}
+.opt.no{border-color:var(--bad);background:#fdecea}
+.chip{display:inline-block;padding:3px 9px;border-radius:99px;background:#eef1f6;font-size:13px;margin:2px 4px 2px 0}
+.chip.l2{background:#fff4dc}.chip.l3{background:#fde4e0}
+.nav{display:flex;flex-wrap:wrap;gap:5px}
+.nav button{width:42px;height:42px;padding:0;font-size:14px;min-height:42px}
+.nav .done{background:#dbe7fb}.nav .flag{border-color:var(--warn);box-shadow:inset 0 0 0 2px var(--warn)}.nav .cur{outline:2px solid var(--pri)}
+.bar{height:10px;border-radius:6px;background:#e6eaf0;overflow:hidden}.bar i{display:block;height:100%;background:var(--pri)}
+label.dm{display:flex;gap:10px;align-items:center;padding:7px 0}
+label.dm input{width:20px;height:20px}
+input[type=number]{font:inherit;width:84px;padding:8px;border:1px solid var(--line);border-radius:8px}
+textarea{width:100%;min-height:120px;font:13px/1.4 monospace;border:1px solid var(--line);border-radius:8px;padding:8px}
+.expl{background:#f2f6fc;border-left:4px solid var(--pri);padding:10px;border-radius:8px;margin-top:10px}
+.big{font-size:40px;font-weight:700}
+ul.memo{padding-left:20px;margin:6px 0}ul.memo li{margin:8px 0}
+.disc{font-size:12px;color:var(--mut);margin:18px 0 30px}
+.star{font-size:20px}
+
+/* home redesign */
+.hero{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#1a4fa0,#2a78d6);color:#fff;border-radius:16px;padding:18px;margin:4px 0 12px}
+.logo{width:56px;height:56px;border-radius:14px;flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.55)}
+.ht{font-size:25px;font-weight:700;line-height:1.15}.hs{font-size:14px;opacity:.9;margin-top:2px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 6px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 4px;text-align:center}
+.tile b{display:block;font-size:20px;line-height:1.2}.tile span{font-size:12px;color:var(--mut)}
+button.big2{flex:1;min-height:52px;font-weight:600;font-size:17px}
+details{margin-top:12px}summary{cursor:pointer;color:var(--pri);font-weight:600;padding:6px 0}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.tools button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;background:var(--card)}
+.ti{font-size:22px}
+
+/* calculator */
+.calc{padding:10px}
+.cdisp{background:#101826;color:#fff;border-radius:10px;padding:10px 12px;text-align:right;min-height:74px;overflow:hidden}
+#cexp{color:#9fb0c8;font-size:15px;min-height:22px;word-break:break-all}
+#cout{font-size:30px;font-weight:600;word-break:break-all}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}
+.key{padding:0;min-height:48px;font-size:19px}
+.key.op{background:#eef2f8}.key.p{background:var(--pri);color:#fff}
+.key.wide{grid-column:span 3}
+.hero h1.ht{margin:0}
