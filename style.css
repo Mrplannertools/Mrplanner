@@ -52,3 +52,7 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--pri);font-weight:600;
 .key.op{background:#eef2f8}.key.p{background:var(--pri);color:#fff}
 .key.wide{grid-column:span 3}
 .hero h1.ht{margin:0}
+
+/* share */
+.qr{display:block;margin:10px auto;width:240px;height:240px;max-width:100%;image-rendering:pixelated;background:#fff;border:1px solid var(--line);border-radius:12px}
+input[type=text]{font:inherit;width:100%;padding:10px;border:1px solid var(--line);border-radius:8px}

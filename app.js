@@ -47,6 +47,52 @@ function num(id,def,min,max){var el=document.getElementById(id);var v=el?parseIn
 function checked(cls){return Array.prototype.map.call(document.querySelectorAll('.'+cls+':checked'),function(c){return c.value})}
 
 /* ---------- views ---------- */
+
+var deferredPrompt=null;
+function isStandalone(){try{return (window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true}catch(e){return false}}
+function isIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent||'')}
+function appUrl(){return /^https?:/.test(location.href)?location.href.split('#')[0].split('?')[0].replace(/index\.html$/,''):''}
+function instHTML(){
+  if(isStandalone())return '<div class="mut">Mr Planner is installed on this device.</div>';
+  if(deferredPrompt)return '<button class="p" data-act="install">Install app</button>';
+  if(isIOS())return '<div class="mut">iPhone: tap the Share button in Safari, then <b>Add to Home Screen</b>.</div>';
+  return '<div class="mut">Android: open the browser menu and tap <b>Install app</b> or <b>Add to Home screen</b>.</div>';
+}
+function updInst(){var el=document.getElementById('instslot');if(el)el.innerHTML=instHTML()}
+function install(){
+  if(!deferredPrompt)return;
+  var d=deferredPrompt;
+  try{d.prompt();var u=d.userChoice;if(u&&u.then)u.then(function(){deferredPrompt=null;updInst()},function(){deferredPrompt=null;updInst()})}
+  catch(e){deferredPrompt=null;updInst()}
+}
+function shareview(){
+  clearInterval(timer);
+  var u=appUrl();
+  app.innerHTML='<div class="row sp"><h1>Share Mr Planner</h1><button data-act="home">Back</button></div>'
+  +'<div class="card" style="text-align:center"><h2>Scan to open</h2>'
+  +'<img class="qr" src="qr.png" alt="QR code to open Mr Planner" width="240" height="240">'
+  +'<div class="mut">Ask your friend to point their phone camera at this code, then use <b>Install app</b> or <b>Add to Home screen</b>.</div></div>'
+  +'<div class="card"><h2>Or send the link</h2>'
+  +'<input type="text" id="lk" readonly value="'+esc(u||'https://mrplannertools.github.io/Mrplanner/')+'">'
+  +'<div class="row" style="margin-top:8px"><button data-act="copylink">Copy link</button>'
+  +(navigator.share?'<button class="p" data-act="sharelink">Share</button>':'')+'</div>'
+  +'<div id="lmsg" class="mut"></div></div>';
+}
+function copylink(){
+  var el=document.getElementById('lk'),m=document.getElementById('lmsg');if(!el)return;
+  var done=function(ok){if(m)m.textContent=ok?'Link copied.':'Press and hold the link to copy it.'};
+  el.select();
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(el.value).then(function(){done(true)},function(){done(false)});return}
+  }catch(e){}
+  var ok=false;try{ok=document.execCommand('copy')}catch(e){}done(ok);
+}
+function sharelink(){
+  var el=document.getElementById('lk');if(!el||!navigator.share)return;
+  try{navigator.share({title:'Mr Planner',text:'Scheduling and project controls exam practice',url:el.value}).catch(function(){})}catch(e){}
+}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;updInst()});
+window.addEventListener('appinstalled',function(){deferredPrompt=null;updInst()});
 function home(){
   clearInterval(timer);S=null;
   var h=store.hist,tot=h.length,avg=tot?Math.round(h.reduce(function(a,b){return a+b.pct},0)/tot):0;
@@ -83,6 +129,7 @@ function home(){
   +'<button data-act="calcview"><span class="ti">&#128425;</span>Calculator</button>'
   +'<button data-act="start" data-v="missed"'+(missN?'':' disabled')+'><span class="ti">&#8635;</span>Missed ('+missN+')</button>'
   +'<button data-act="start" data-v="bookmarks"'+(bmN?'':' disabled')+'><span class="ti">&#9733;</span>Saved ('+bmN+')</button></div>'
+  +'<div class="card"><h2>Install &amp; share</h2><div id="instslot">'+instHTML()+'</div><div class="row" style="margin-top:10px"><button data-act="shareview">Share with friends (QR)</button></div></div>'
   +'<div class="card"><h2>Your strengths</h2>'+(strength||'<div class="mut">Finish a session to see your accuracy by domain.</div>')+'</div>'
   +rh
   +'<div class="card"><h2>Backup</h2><div class="mut">Progress is stored only on this device.</div><div class="row" style="margin-top:8px"><button data-act="backup">Backup / restore</button><button data-act="reset">Reset</button></div></div>'
@@ -268,7 +315,7 @@ function restore(){
 }
 function reset(){if(confirm('Delete all saved progress on this device?')){store=blank();save();home()}}
 
-var A={calc:calcToggle,calcview:calcview,ck:ck,home:home,memos:memos,memo:memo,drill:drill,setdom:setdom,start:start,pick:pick,go:go,flag:flag,bm:bm,quit:quit,finish:function(){finish(false)},backup:backup,copy:copyBk,restore:restore,reset:reset};
+var A={calc:calcToggle,calcview:calcview,ck:ck,home:home,memos:memos,memo:memo,drill:drill,setdom:setdom,start:start,pick:pick,go:go,flag:flag,bm:bm,quit:quit,finish:function(){finish(false)},backup:backup,copy:copyBk,restore:restore,reset:reset,install:install,shareview:shareview,copylink:copylink,sharelink:sharelink};
 document.addEventListener('click',function(e){
   var t=e.target.closest&&e.target.closest('[data-act]');
   if(!t)return;
